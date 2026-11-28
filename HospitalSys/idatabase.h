@@ -17,6 +17,10 @@ public:
 
     QString userLogin(QString userName, QString password);
 
+    bool initPatientModel();
+
+    QSqlTableModel *patientTabModel;
+    QItemSelectionModel *thePatientSelection;
 
 private:
     explicit IDatabase(QObject *parent = nullptr);
