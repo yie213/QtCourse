@@ -18,6 +18,7 @@ public:
     QString userLogin(QString userName, QString password);
 
     bool initPatientModel();
+    int addNewPatient();
     bool searchPatient(QString filter);
     bool deleteCurrentPatient();
     bool submitPatientEdit();
