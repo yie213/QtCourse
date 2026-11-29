@@ -18,6 +18,10 @@ public:
     QString userLogin(QString userName, QString password);
 
     bool initPatientModel();
+    bool searchPatient(QString filter);
+    bool deleteCurrentPatient();
+    bool submitPatientEdit();
+    void reverPatientEdit();
 
     QSqlTableModel *patientTabModel;
     QItemSelectionModel *thePatientSelection;
