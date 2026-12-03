@@ -1,5 +1,7 @@
 #include "idatabase.h"
 #include <QUuid>
+#include <QDateTime>
+#include <QSqlQuery>
 
 void IDatabase::ininDatabase()
 {
@@ -29,19 +31,41 @@ bool IDatabase::initPatientModel()
 
 int IDatabase::addNewPatient()
 {
-    patientTabModel->insertRow(patientTabModel->rowCount(),
-                               QModelIndex()); //在末尾添加一个记录
-    QModelIndex curIndex = patientTabModel->index(patientTabModel->rowCount() - 1,
-                                                  1); //创建最后一行的ModelIndex
+    //    patientTabModel->insertRow(patientTabModel->rowCount(),
+    //                               QModelIndex()); //在末尾添加一个记录
+    //    QModelIndex curIndex = patientTabModel->index(patientTabModel->rowCount() - 1,
+    //                                                  1); //创建最后一行的ModelIndex
 
-    int curRecNo = curIndex.row();
-    QSqlRecord curRec = patientTabModel->record(curRecNo);
-    curRec.setValue("CREATEDTIMESTAMP", QDateTime::currentDateTime().toString("yyyy-MM-dd"));
-    curRec.setValue("ID", QUuid::createUuid().toString(QUuid::WithoutBraces));
+    //    int curRecNo = curIndex.row();
+    //    QSqlRecord curRec = patientTabModel->record(curRecNo);
+    //    curRec.setValue("CREATEDTIMESTAMP", QDateTime::currentDateTime().toString("yyyy-MM-dd"));
+    //    curRec.setValue("ID", QUuid::createUuid().toString(QUuid::WithoutBraces));
 
-    patientTabModel->setRecord(curRecNo,curRec);
+    //    patientTabModel->setRecord(curRecNo,curRec);
 
-    return curIndex.row();
+    //    return curIndex.row();
+    QString uuid = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    QString now = QDateTime::currentDateTime().toString("yyyy-MM-dd");
+
+    QSqlQuery query;
+    query.prepare("INSERT INTO Patient (ID, CREATEDTIMESTAMP) VALUES (:ID, :TIME)");
+    query.bindValue(":ID", uuid);
+    query.bindValue(":TIME", now);
+    bool ok = query.exec();
+    qDebug() << "插入新患者:" << ok;
+    if (!ok) {
+        qDebug() << query.lastError().text();
+    }
+
+    patientTabModel->select();
+
+    // select 后行号会变，按 UUID 反查新行号返回给编辑页
+    int idCol = patientTabModel->fieldIndex("ID");
+    QModelIndexList matches = patientTabModel->match(
+                patientTabModel->index(0, idCol), Qt::DisplayRole, uuid, 1, Qt::MatchExactly);
+
+    if (matches.isEmpty()) return -1;
+    return matches.first().row();
 }
 
 bool IDatabase::searchPatient(QString filter)
@@ -62,6 +86,7 @@ bool IDatabase::deleteCurrentPatient()
 bool IDatabase::submitPatientEdit()
 {
     return patientTabModel->submitAll();
+
 }
 
 void IDatabase::reverPatientEdit()
