@@ -17,7 +17,6 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-
 void MainWindow::on_startStopButton_clicked()
 {
     if (m_chatServer->isListening()) {
