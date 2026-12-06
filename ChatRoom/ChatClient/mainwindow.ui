@@ -49,10 +49,23 @@
     <item>
      <widget class="QStackedWidget" name="stackedWidget">
       <property name="currentIndex">
-       <number>1</number>
+       <number>0</number>
       </property>
       <widget class="QWidget" name="chatPage">
        <layout class="QVBoxLayout" name="verticalLayout_3">
+        <item>
+         <widget class="QLabel" name="currentUserLabel">
+          <property name="font">
+           <font>
+            <family>Agency FB</family>
+            <pointsize>11</pointsize>
+           </font>
+          </property>
+          <property name="text">
+           <string>当前用户</string>
+          </property>
+         </widget>
+        </item>
         <item>
          <layout class="QHBoxLayout" name="horizontalLayout">
           <item>
@@ -94,7 +107,7 @@
        </layout>
       </widget>
       <widget class="QWidget" name="loginPage">
-       <layout class="QGridLayout" name="gridLayout_4">
+       <layout class="QGridLayout" name="gridLayout_2">
         <item row="0" column="1">
          <spacer name="verticalSpacer_2">
           <property name="orientation">
@@ -103,7 +116,7 @@
           <property name="sizeHint" stdset="0">
            <size>
             <width>20</width>
-            <height>85</height>
+            <height>101</height>
            </size>
           </property>
          </spacer>
@@ -115,7 +128,7 @@
           </property>
           <property name="sizeHint" stdset="0">
            <size>
-            <width>129</width>
+            <width>113</width>
             <height>20</height>
            </size>
           </property>
@@ -195,7 +208,7 @@
           </property>
           <property name="sizeHint" stdset="0">
            <size>
-            <width>129</width>
+            <width>113</width>
             <height>20</height>
            </size>
           </property>
@@ -209,7 +222,7 @@
           <property name="sizeHint" stdset="0">
            <size>
             <width>20</width>
-            <height>181</height>
+            <height>100</height>
            </size>
           </property>
          </spacer>
